@@ -7,6 +7,7 @@ Multi-agent logistics disruption demo (synthetic data, Streamlit HITL, Gemini + 
 - **Phase 0:** Scaffold complete
 - **Phase 1:** Synthetic fixtures + mock clients complete
 - **Phase 2:** Multi-agent backend complete (Gemini + Chroma + local Langfuse)
+- **Phase 3:** Coordinator Streamlit UI complete (HITL approve/reject + before/after)
 
 ## Setup
 
@@ -33,13 +34,14 @@ cd docker/langfuse && cp .env.example .env && docker compose up -d
 python scripts/generate_synthetic_data.py
 python scripts/smoke_phase1.py
 python scripts/smoke_phase2.py
+python scripts/smoke_phase3.py
 ```
 
 ## Run
 
 ```bash
 python demo.py                 # recommend path for canned case
-streamlit run ui/app.py        # coordinator UI placeholder (Phase 3)
+streamlit run ui/app.py        # coordinator UI (Phase 3)
 ```
 
 ## Layout

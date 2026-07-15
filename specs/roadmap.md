@@ -35,13 +35,13 @@ Features to implement for this project, ordered for a timed demo build. UI work 
 
 ## Phase 3 — Coordinator UI (parity with backend)
 
-- [ ] Disruption case view (what happened, severity, sources)
-- [ ] Affected shipments table (commodity flags, current route, delay risk)
-- [ ] Ranked options with cost / ETA / constraint notes
-- [ ] Plain-language recommendation package
-- [ ] **Approve / Reject** actions (HITL gate)
-- [ ] Before/after SAP state and execution receipt
-- [ ] Light Langfuse link or run-id display for the live demo
+- [x] Disruption case view (what happened, severity, sources)
+- [x] Affected shipments table (commodity flags, current route, delay risk)
+- [x] Ranked options with cost / ETA / constraint notes
+- [x] Plain-language recommendation package
+- [x] **Approve / Reject** actions (HITL gate)
+- [x] Before/after SAP state and execution receipt
+- [x] Light Langfuse link or run-id display for the live demo
 
 ## Phase 4 — Evaluation metrics (per agent + system)
 

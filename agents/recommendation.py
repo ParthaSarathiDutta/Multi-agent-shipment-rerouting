@@ -128,9 +128,8 @@ def build_package(state: CaseState) -> CaseState:
             prose = _gemini_prose(state, top)
             gen.update(output=prose.model_dump(), model=get_settings().gemini_llm_model)
         except Exception as exc:  # noqa: BLE001
-            # Still require a Gemini attempt; fall back only if structured parse fails.
+            # Fall back to grounded template if structured Gemini parse fails.
             prose = _template_prose(state, top)
-            prose.headline = f"{prose.headline} (template after Gemini parse issue)"
             gen.update(
                 output={"fallback": True, "error": str(exc)[:200], **prose.model_dump()},
                 model=get_settings().gemini_llm_model,
