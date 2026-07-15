@@ -1,0 +1,47 @@
+[
+  {
+    "port_code": "HOU",
+    "port_name": "Port of Houston",
+    "congestion_score": 0.88,
+    "berth_wait_hours": 36.0,
+    "vessel_queue": 14,
+    "terminal": "Barbours Cut",
+    "updated_at": "2026-07-14T18:00:00Z"
+  },
+  {
+    "port_code": "LAX",
+    "port_name": "Port of Los Angeles",
+    "congestion_score": 0.42,
+    "berth_wait_hours": 12.0,
+    "vessel_queue": 5,
+    "terminal": "Pier 400",
+    "updated_at": "2026-07-14T18:00:00Z"
+  },
+  {
+    "port_code": "NYN",
+    "port_name": "Port of New York/Newark",
+    "congestion_score": 0.31,
+    "berth_wait_hours": 8.0,
+    "vessel_queue": 3,
+    "terminal": "Elizabeth",
+    "updated_at": "2026-07-14T18:00:00Z"
+  },
+  {
+    "port_code": "SAV",
+    "port_name": "Port of Savannah",
+    "congestion_score": 0.25,
+    "berth_wait_hours": 6.0,
+    "vessel_queue": 2,
+    "terminal": "Garden City",
+    "updated_at": "2026-07-14T18:00:00Z"
+  },
+  {
+    "port_code": "SEA",
+    "port_name": "Port of Seattle",
+    "congestion_score": 0.18,
+    "berth_wait_hours": 4.0,
+    "vessel_queue": 1,
+    "terminal": "T18",
+    "updated_at": "2026-07-14T18:00:00Z"
+  }
+]

@@ -28,7 +28,8 @@ def main() -> None:
     print()
     print(run_case("phase0-scaffold"))
     print()
-    print("Next: Phase 1 synthetic data. UI: streamlit run ui/app.py")
+    print("Next: Phase 2 multi-agent backend. UI: streamlit run ui/app.py")
+    print("Phase 1 fixtures: python scripts/smoke_phase1.py")
 
 
 if __name__ == "__main__":

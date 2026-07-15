@@ -1,0 +1,232 @@
+[
+  {
+    "slot_id": "SLT-001A",
+    "shipment_id": "SHP-001",
+    "carrier": "FASTFRATE",
+    "route": "HOU-DAL-CHI",
+    "available": true,
+    "eta_hours": 30.0,
+    "rate_usd": 650.0,
+    "capacity_notes": "Cheapest; not hazmat-approved"
+  },
+  {
+    "slot_id": "SLT-001B",
+    "shipment_id": "SHP-001",
+    "carrier": "GULFHAUL",
+    "route": "HOU-MEM-CHI",
+    "available": true,
+    "eta_hours": 34.0,
+    "rate_usd": 980.0,
+    "capacity_notes": "Hazmat approved"
+  },
+  {
+    "slot_id": "SLT-001C",
+    "shipment_id": "SHP-001",
+    "carrier": "MIDWESTEX",
+    "route": "HOU-ATL-CHI",
+    "available": true,
+    "eta_hours": 38.0,
+    "rate_usd": 1100.0,
+    "capacity_notes": "Hazmat approved"
+  },
+  {
+    "slot_id": "SLT-001D",
+    "shipment_id": "SHP-001",
+    "carrier": "CHEMHAUL",
+    "route": "HOU-STL-CHI",
+    "available": true,
+    "eta_hours": 36.0,
+    "rate_usd": 1050.0,
+    "capacity_notes": "Hazmat approved"
+  },
+  {
+    "slot_id": "SLT-001E",
+    "shipment_id": "SHP-001",
+    "carrier": "NORTHSTAR",
+    "route": "HOU-STL-CHI",
+    "available": true,
+    "eta_hours": 40.0,
+    "rate_usd": 1200.0,
+    "capacity_notes": "Not hazmat-approved"
+  },
+  {
+    "slot_id": "SLT-002A",
+    "shipment_id": "SHP-002",
+    "carrier": "FASTFRATE",
+    "route": "HOU-MSY-ATL",
+    "available": true,
+    "eta_hours": 28.0,
+    "rate_usd": 520.0,
+    "capacity_notes": "Open slot"
+  },
+  {
+    "slot_id": "SLT-002B",
+    "shipment_id": "SHP-002",
+    "carrier": "NORTHSTAR",
+    "route": "HOU-MEM-ATL",
+    "available": true,
+    "eta_hours": 32.0,
+    "rate_usd": 700.0,
+    "capacity_notes": "Open slot"
+  },
+  {
+    "slot_id": "SLT-002C",
+    "shipment_id": "SHP-002",
+    "carrier": "MIDWESTEX",
+    "route": "HOU-BHM-ATL",
+    "available": true,
+    "eta_hours": 36.0,
+    "rate_usd": 760.0,
+    "capacity_notes": "Open slot"
+  },
+  {
+    "slot_id": "SLT-002D",
+    "shipment_id": "SHP-002",
+    "carrier": "GULFHAUL",
+    "route": "HOU-ATL",
+    "available": true,
+    "eta_hours": 30.0,
+    "rate_usd": 800.0,
+    "capacity_notes": "Open slot"
+  },
+  {
+    "slot_id": "SLT-003A",
+    "shipment_id": "SHP-003",
+    "carrier": "FASTFRATE",
+    "route": "HOU-DAL",
+    "available": true,
+    "eta_hours": 18.0,
+    "rate_usd": 400.0,
+    "capacity_notes": "Not temp-approved"
+  },
+  {
+    "slot_id": "SLT-003B",
+    "shipment_id": "SHP-003",
+    "carrier": "COLDCHAIN",
+    "route": "HOU-AUS-DAL",
+    "available": true,
+    "eta_hours": 22.0,
+    "rate_usd": 720.0,
+    "capacity_notes": "Temp approved"
+  },
+  {
+    "slot_id": "SLT-003C",
+    "shipment_id": "SHP-003",
+    "carrier": "MIDWESTEX",
+    "route": "HOU-FTW-DAL",
+    "available": true,
+    "eta_hours": 24.0,
+    "rate_usd": 780.0,
+    "capacity_notes": "Temp approved"
+  },
+  {
+    "slot_id": "SLT-003D",
+    "shipment_id": "SHP-003",
+    "carrier": "FRESHLINE",
+    "route": "HOU-WAC-DAL",
+    "available": true,
+    "eta_hours": 23.0,
+    "rate_usd": 740.0,
+    "capacity_notes": "Temp approved"
+  },
+  {
+    "slot_id": "SLT-003E",
+    "shipment_id": "SHP-003",
+    "carrier": "GULFHAUL",
+    "route": "HOU-DAL",
+    "available": true,
+    "eta_hours": 20.0,
+    "rate_usd": 850.0,
+    "capacity_notes": "Not temp-approved"
+  },
+  {
+    "slot_id": "SLT-004A",
+    "shipment_id": "SHP-004",
+    "carrier": "FASTFRATE",
+    "route": "MSY-JAN-MEM",
+    "available": true,
+    "eta_hours": 16.0,
+    "rate_usd": 380.0,
+    "capacity_notes": "Open slot"
+  },
+  {
+    "slot_id": "SLT-004B",
+    "shipment_id": "SHP-004",
+    "carrier": "GULFHAUL",
+    "route": "MSY-GULF-MEM",
+    "available": true,
+    "eta_hours": 18.0,
+    "rate_usd": 450.0,
+    "capacity_notes": "Open slot"
+  },
+  {
+    "slot_id": "SLT-004C",
+    "shipment_id": "SHP-004",
+    "carrier": "MIDWESTEX",
+    "route": "MSY-LIT-MEM",
+    "available": true,
+    "eta_hours": 20.0,
+    "rate_usd": 500.0,
+    "capacity_notes": "Open slot"
+  },
+  {
+    "slot_id": "SLT-004D",
+    "shipment_id": "SHP-004",
+    "carrier": "NORTHSTAR",
+    "route": "MSY-BNA-MEM",
+    "available": true,
+    "eta_hours": 22.0,
+    "rate_usd": 560.0,
+    "capacity_notes": "Open slot"
+  },
+  {
+    "slot_id": "SLT-005A",
+    "shipment_id": "SHP-005",
+    "carrier": "FASTFRATE",
+    "route": "HOU-OKC-DEN",
+    "available": true,
+    "eta_hours": 40.0,
+    "rate_usd": 900.0,
+    "capacity_notes": "Not oversized-approved"
+  },
+  {
+    "slot_id": "SLT-005B",
+    "shipment_id": "SHP-005",
+    "carrier": "HEAVYLIFT",
+    "route": "HOU-AMA-DEN",
+    "available": true,
+    "eta_hours": 42.0,
+    "rate_usd": 1400.0,
+    "capacity_notes": "Oversized approved"
+  },
+  {
+    "slot_id": "SLT-005C",
+    "shipment_id": "SHP-005",
+    "carrier": "GULFHAUL",
+    "route": "HOU-DAL-DEN",
+    "available": true,
+    "eta_hours": 44.0,
+    "rate_usd": 1500.0,
+    "capacity_notes": "Oversized approved"
+  },
+  {
+    "slot_id": "SLT-005D",
+    "shipment_id": "SHP-005",
+    "carrier": "BIGRIG",
+    "route": "HOU-OKC-DEN",
+    "available": true,
+    "eta_hours": 43.0,
+    "rate_usd": 1450.0,
+    "capacity_notes": "Oversized approved"
+  },
+  {
+    "slot_id": "SLT-005E",
+    "shipment_id": "SHP-005",
+    "carrier": "MIDWESTEX",
+    "route": "HOU-OKC-DEN",
+    "available": true,
+    "eta_hours": 46.0,
+    "rate_usd": 1600.0,
+    "capacity_notes": "Not oversized-approved"
+  }
+]

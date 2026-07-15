@@ -1,0 +1,26 @@
+[
+  {
+    "event_id": "P44X-001",
+    "source": "project44",
+    "severity": 0.8,
+    "summary": "TEXASLINK reports capacity failure on Gulf outbound lanes",
+    "affected_region": "US-Gulf",
+    "affected_port": null,
+    "affected_carrier": "TEXASLINK",
+    "route_corridor": "Gulf",
+    "detected_at": "2026-07-14T18:00:00Z",
+    "exception_type": "capacity_failure"
+  },
+  {
+    "event_id": "P44X-002",
+    "source": "project44",
+    "severity": 0.2,
+    "summary": "Minor telematics delay on COASTALRUN \u2014 not material",
+    "affected_region": null,
+    "affected_port": null,
+    "affected_carrier": "COASTALRUN",
+    "route_corridor": null,
+    "detected_at": "2026-07-14T18:00:00Z",
+    "exception_type": "telematics_delay"
+  }
+]

@@ -2,9 +2,10 @@
 
 Multi-agent logistics disruption demo (synthetic data, Streamlit HITL, Gemini + Langfuse + ChromaDB).
 
-## Phase 0 status
+## Phase status
 
-Scaffold complete: specs confirmed, packages created, env config + shared Pydantic schemas ready.
+- **Phase 0:** Scaffold complete
+- **Phase 1:** Synthetic fixtures + mock clients complete (curated Gulf/Houston scenario)
 
 ## Setup
 
@@ -16,10 +17,19 @@ cp .env.example .env
 # Edit .env and set GEMINI_API_KEY (and Langfuse keys when ready)
 ```
 
+## Generate / refresh fixtures
+
+```bash
+python scripts/generate_synthetic_data.py          # curated fixtures (default)
+python scripts/generate_synthetic_data.py --gemini # enrich narrative if API key set
+python scripts/smoke_phase1.py                     # validate mocks + ground truth
+python scripts/index_chroma.py --index             # optional Chroma (needs API key)
+```
+
 ## Run
 
 ```bash
-python demo.py                 # scaffold status / config check
+python demo.py                 # config / status check
 streamlit run ui/app.py        # coordinator UI placeholder
 ```
 
@@ -34,9 +44,10 @@ streamlit run ui/app.py        # coordinator UI placeholder
 | `schemas/` | Shared Pydantic guardrails |
 | `ui/` | Streamlit coordinator UI (Phase 3) |
 | `evals/` | Metrics including EEDQ (Phase 4) |
+| `scripts/` | Data generation, smoke, Chroma index |
 | `config.py` | Env-backed settings |
 | `demo.py` | Demo entrypoint |
 
 ## HITL policy
 
-No mock SAP TM or project44 write without a validated `ApprovalDecision` from the coordinator UI.
+No mock SAP TM or project44 write without a validated `ApprovalDecision` / `approval_id` from the coordinator UI.

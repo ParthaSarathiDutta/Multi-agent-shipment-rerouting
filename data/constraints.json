@@ -1,0 +1,25 @@
+{
+  "standard": [
+    "COASTALRUN",
+    "TEXASLINK",
+    "NORTHSTAR",
+    "MIDWESTEX",
+    "FASTFRATE",
+    "GULFHAUL"
+  ],
+  "hazmat": [
+    "GULFHAUL",
+    "MIDWESTEX",
+    "CHEMHAUL"
+  ],
+  "temp_controlled": [
+    "COLDCHAIN",
+    "MIDWESTEX",
+    "FRESHLINE"
+  ],
+  "oversized": [
+    "HEAVYLIFT",
+    "GULFHAUL",
+    "BIGRIG"
+  ]
+}

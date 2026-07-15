@@ -1,0 +1,41 @@
+[
+  {
+    "event_id": "WTH-001",
+    "source": "tomorrow_io",
+    "severity": 0.92,
+    "summary": "Hurricane risk along Gulf corridor; route-level weather risk elevated HOU-MSY-MEM",
+    "affected_region": "US-Gulf",
+    "affected_port": null,
+    "affected_carrier": null,
+    "route_corridor": "Gulf",
+    "detected_at": "2026-07-14T18:00:00Z",
+    "risk_score": 0.92,
+    "event_type": "hurricane"
+  },
+  {
+    "event_id": "WTH-002",
+    "source": "tomorrow_io",
+    "severity": 0.35,
+    "summary": "Moderate thunderstorms over Midwest \u2014 monitoring only",
+    "affected_region": "US-Midwest",
+    "affected_port": null,
+    "affected_carrier": null,
+    "route_corridor": "Midwest",
+    "detected_at": "2026-07-14T18:00:00Z",
+    "risk_score": 0.35,
+    "event_type": "thunderstorm"
+  },
+  {
+    "event_id": "WTH-003",
+    "source": "tomorrow_io",
+    "severity": 0.15,
+    "summary": "Clear conditions Southeast Asia lanes",
+    "affected_region": "SE-Asia",
+    "affected_port": null,
+    "affected_carrier": null,
+    "route_corridor": null,
+    "detected_at": "2026-07-14T18:00:00Z",
+    "risk_score": 0.15,
+    "event_type": "clear"
+  }
+]

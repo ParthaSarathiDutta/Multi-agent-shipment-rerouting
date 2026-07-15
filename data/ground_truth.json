@@ -1,0 +1,54 @@
+{
+  "case_id": "CASE-GULF-HOU-001",
+  "affected_shipment_ids": [
+    "SHP-001",
+    "SHP-002",
+    "SHP-003",
+    "SHP-004",
+    "SHP-005"
+  ],
+  "preferred_option_ranks": [
+    {
+      "shipment_id": "SHP-001",
+      "ranked_option_ids": [
+        "SLT-001B",
+        "SLT-001D",
+        "SLT-001C"
+      ]
+    },
+    {
+      "shipment_id": "SHP-002",
+      "ranked_option_ids": [
+        "SLT-002A",
+        "SLT-002B",
+        "SLT-002C",
+        "SLT-002D"
+      ]
+    },
+    {
+      "shipment_id": "SHP-003",
+      "ranked_option_ids": [
+        "SLT-003B",
+        "SLT-003D",
+        "SLT-003C"
+      ]
+    },
+    {
+      "shipment_id": "SHP-004",
+      "ranked_option_ids": [
+        "SLT-004A",
+        "SLT-004B",
+        "SLT-004C",
+        "SLT-004D"
+      ]
+    },
+    {
+      "shipment_id": "SHP-005",
+      "ranked_option_ids": [
+        "SLT-005B",
+        "SLT-005D",
+        "SLT-005C"
+      ]
+    }
+  ]
+}

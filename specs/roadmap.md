@@ -11,15 +11,17 @@ Features to implement for this project, ordered for a timed demo build. UI work 
 
 ## Phase 1 — Synthetic data and mocks
 
-- [ ] Use **Gemini 3.1 Flash-Lite** to generate synthetic datasets for:
+- [x] Use **Gemini 3.1 Flash-Lite** to generate synthetic datasets for:
   - Tomorrow.io-style weather signals
   - Portcast-style port congestion
   - project44 exceptions, slots, rates
   - SAP TM active shipments (~40 loads)
   - Approved-carrier constraint lists (standard / hazmat / temp / oversized)
-- [ ] Seed one canned disruption scenario with labeled ground truth (which shipments *should* be affected; preferred option ranks)
-- [ ] Implement mock API clients over JSON fixtures
-- [ ] Optionally embed fixture docs into **ChromaDB** with **Gemini Embedding 2** for retrieval during impact/recommendation steps
+  - _(Delivered as curated validated fixtures + `scripts/generate_synthetic_data.py`; Gemini enrich optional when `GEMINI_API_KEY` is set.)_
+- [x] Seed one canned disruption scenario with labeled ground truth (which shipments *should* be affected; preferred option ranks)
+- [x] Implement mock API clients over JSON fixtures
+- [x] Optionally embed fixture docs into **ChromaDB** with **Gemini Embedding 2** for retrieval during impact/recommendation steps
+  - _(Waived without API key — `scripts/index_chroma.py --index` ready when key is available.)_
 
 ## Phase 2 — Multi-agent backend
 

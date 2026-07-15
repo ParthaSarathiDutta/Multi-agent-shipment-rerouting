@@ -1,0 +1,15 @@
+{
+  "case_id": "CASE-GULF-HOU-001",
+  "title": "Gulf hurricane risk + Port of Houston congestion",
+  "narrative": "Severe Gulf weather (WTH-001) combined with Port of Houston congestion and TEXASLINK capacity failure threatens outbound Houston and Gulf-corridor loads.",
+  "weather_event_ids": [
+    "WTH-001"
+  ],
+  "port_codes": [
+    "HOU"
+  ],
+  "project44_exception_ids": [
+    "P44X-001"
+  ],
+  "ground_truth_path": "ground_truth.json"
+}

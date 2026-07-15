@@ -41,10 +41,10 @@ Supports the mission in [specs/Mission.md](../specs/Mission.md): multi-source di
 - Config via `config.py` / `.env` (`DATA_DIR`, `GEMINI_*`, `CHROMA_PATH`)
 - Streamlit remains the future UI; this phase does not replace it with CLI-as-product
 
-## Open questions (please confirm)
+## Open questions (resolved at implementation)
 
-1. **ChromaDB in this phase?** Include optional embedding now, or defer entirely to Phase 2?
-2. **Gemini API key ready?** If yes, generation script calls Gemini 3.1 Flash-Lite; if no, ship curated hand-authored JSON that still matches schemas and ground truth.
+1. **ChromaDB in this phase?** Waived without API key; indexer script included for later.
+2. **Gemini API key ready?** Not available — shipped curated Pydantic-validated fixtures; `--gemini` enrich path ready.
 
 ## Acceptance intent
 
