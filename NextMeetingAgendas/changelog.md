@@ -2,6 +2,13 @@
 
 Client-friendly progress notes for daily updates. Newest dates first.
 
+## 2026-07-15
+
+- Added quality scores for the Gulf / Houston demo so we can show how well the system performed — not just that it ran.
+- Scores cover finding the right affected shipments, ranking safe reroute options, writing a trustworthy recommendation, and applying changes only after approval.
+- A single overall quality score summarizes whether the package was safe, correct, and ready for a coordinator to act on.
+- Measured how quickly the system prepares a recommendation package for review (about 10 seconds on the demo case).
+
 ## 2026-07-14
 
 - Delivered a coordinator review screen for the Gulf / Houston disruption: see what happened, which loads are at risk, and a plain-language recommendation.
