@@ -51,16 +51,22 @@ def score_pipeline(state: CaseState, *, ttar_seconds: float, completed: bool) ->
     if has_package and state.package is not None:
         pkg = state.package
         pred_ids = {s.shipment_id for s in state.shipments}
-        if not set(pkg.affected_shipment_ids).issubset(pred_ids):
+        if set(pkg.affected_shipment_ids) != pred_ids:
             coherent = False
-            reasons.append("package affected_shipment_ids not ⊆ impact")
-        all_opt_ids = {o.option_id for o in state.all_options()}
+            reasons.append("package affected_shipment_ids != impact set")
+        all_opts = state.all_options()
+        all_opt_ids = {o.option_id for o in all_opts}
         if pkg.top_option_id not in all_opt_ids:
             coherent = False
             reasons.append("top_option_id not in ranked options")
         if pkg.top_option_id not in {o.option_id for o in pkg.options}:
             coherent = False
             reasons.append("top_option_id not in package.options")
+        if all_opts:
+            best = max(all_opts, key=lambda o: o.rank_score)
+            if pkg.top_option_id != best.option_id:
+                coherent = False
+                reasons.append("top_option_id not highest rank_score")
 
     order_ok = has_events and has_shipments and has_options and has_package and coherent
 

@@ -1,0 +1,34 @@
+---
+description: >-
+  Always log every user prompt to NextMeetingAgendas/prompts.md at the start
+  of the turn (prompt-log skill / scripts/append_prompt.py).
+alwaysApply: true
+---
+
+# Prompt logging (mandatory)
+
+At the **start of every user turn**, before answering or doing other work:
+
+1. Read and follow `.cursor/skills/prompt-log/SKILL.md`
+2. Append the user's current message to `NextMeetingAgendas/prompts.md` via:
+
+```bash
+printf '%s' 'USER_PROMPT_TEXT' | python scripts/append_prompt.py
+```
+
+3. Then continue with the user's request
+
+## Do not skip because
+
+- The message is short (`yes`, `1a`, etc.)
+- You already “know” the answer
+- The skill was not explicitly named
+- Other skills (feature, changelog) are also relevant — log first, then those
+
+## Exceptions (only)
+
+- Empty message
+- System/meta injections (e.g. “Briefly inform the user about the task result…”)
+- Exact duplicate of the **last** `prompts.md` entry (script no-ops)
+
+Screenshot-only → log `[Shared screenshot — no text prompt]`

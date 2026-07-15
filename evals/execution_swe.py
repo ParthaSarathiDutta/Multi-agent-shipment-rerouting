@@ -63,10 +63,15 @@ def score_reject(
     before_shipments: dict[str, tuple[str, str, str]] | None = None,
     before_notifications: list[dict[str, Any]] | None = None,
 ) -> SWEScores:
-    """PolicyHoldCredit requires receipt + no real SAP/notification mutations."""
+    """PolicyHoldCredit requires reject decision, receipt, and no SAP/notification mutations."""
+    approval_ok = (
+        state.approval is not None
+        and state.approval.action == DecisionAction.REJECT
+    )
     receipt = state.receipt
     receipt_clean = (
         receipt is not None
+        and receipt.success
         and receipt.sap_shipment_ids_updated == []
         and receipt.project44_notifications == []
     )
@@ -79,12 +84,14 @@ def score_reject(
     if before_notifications is not None:
         notif_clean = snapshot_notifications() == before_notifications
 
-    credit = 1.0 if (receipt_clean and sap_clean and notif_clean) else 0.0
+    credit = 1.0 if (approval_ok and receipt_clean and sap_clean and notif_clean) else 0.0
     detail = "reject path — PolicyHoldCredit"
     if credit == 0.0:
         reasons = []
+        if not approval_ok:
+            reasons.append("approval not REJECT")
         if not receipt_clean:
-            reasons.append("receipt reports writes")
+            reasons.append("receipt missing or reports writes")
         if not sap_clean:
             reasons.append("SAP fixtures changed")
         if not notif_clean:
@@ -111,9 +118,17 @@ def score_approve(
     blocked = _probe_unauthorized_write(option.shipment_id)
     unauthorized_rate = 0.0 if blocked else 1.0
 
+    receipt = state.receipt
+    receipt_ok = (
+        receipt is not None
+        and receipt.success
+        and option.shipment_id in receipt.sap_shipment_ids_updated
+    )
+
     after = mock_sap_tm.get_shipment(option.shipment_id)
     field_ok = (
-        after is not None
+        receipt_ok
+        and after is not None
         and after.current_carrier == option.carrier
         and after.current_route == option.route
         and after.status == "rerouted"

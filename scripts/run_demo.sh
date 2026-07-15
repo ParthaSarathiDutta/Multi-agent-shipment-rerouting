@@ -11,6 +11,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 
 START_UI=0
 RUN_SCORES=0
@@ -28,8 +29,11 @@ Options:
   --scores      Run scripts/eval_phase4.py after prep
   --langfuse    Start/verify local Langfuse (docker/langfuse)
   --no-reset    Skip demo fixture reset
+  --check       Alias for --no-reset (health check only)
   --all         Equivalent to --langfuse --ui
   -h, --help    Show this help
+
+First-time setup: make setup   (or see README.md)
 
 Talk track:     docs/demo_talk_track.md
 Langfuse guide: docs/demo_langfuse.md
@@ -41,7 +45,7 @@ while [[ $# -gt 0 ]]; do
     --ui) START_UI=1 ;;
     --scores) RUN_SCORES=1 ;;
     --langfuse) START_LANGFUSE=1 ;;
-    --no-reset) RESET_FIXTURES=0 ;;
+    --no-reset|--check) RESET_FIXTURES=0 ;;
     --all) START_LANGFUSE=1; START_UI=1 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1"; usage; exit 1 ;;
@@ -49,14 +53,26 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-PYTHON="${ROOT}/.venv/bin/python"
-STREAMLIT="${ROOT}/.venv/bin/streamlit"
-if [[ ! -x "$PYTHON" ]]; then
-  PYTHON="python3"
+VENV_PYTHON="${ROOT}/.venv/bin/python"
+VENV_STREAMLIT="${ROOT}/.venv/bin/streamlit"
+if [[ ! -x "$VENV_PYTHON" ]]; then
+  echo "[fail] .venv not found. One-time setup:"
+  echo "  make setup"
+  echo "  # or: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt"
+  exit 1
 fi
-if [[ ! -x "$STREAMLIT" ]]; then
+PYTHON="$VENV_PYTHON"
+if [[ -x "$VENV_STREAMLIT" ]]; then
+  STREAMLIT="$VENV_STREAMLIT"
+else
   STREAMLIT="streamlit"
 fi
+
+if ! "$PYTHON" -c "import streamlit, pydantic_settings" 2>/dev/null; then
+  echo "[fail] Python dependencies missing in .venv. Run: make setup"
+  exit 1
+fi
+echo "[ok] .venv and core dependencies present"
 
 echo "============================================================"
 echo " Disruption Response Demo — Gulf / Houston"
@@ -72,12 +88,13 @@ if [[ -f "$ROOT/.env" ]]; then
   set +a
   echo "[ok] .env loaded"
 else
-  echo "[warn] .env missing — copy .env.example to .env and set GEMINI_API_KEY"
+  echo "[warn] .env missing — run: cp .env.example .env"
 fi
 
 # --- Gemini ---
 if [[ -z "${GEMINI_API_KEY:-}" ]]; then
-  echo "[fail] GEMINI_API_KEY is not set. Add it to .env before the live demo."
+  echo "[fail] GEMINI_API_KEY is not set."
+  echo "  cp .env.example .env   # then add your key"
   exit 1
 fi
 echo "[ok] GEMINI_API_KEY is set"
@@ -88,6 +105,20 @@ if [[ -n "${LANGFUSE_PUBLIC_KEY:-}" && -n "${LANGFUSE_SECRET_KEY:-}" ]]; then
   echo "[ok] LANGFUSE_* keys present (host: $LF_HOST)"
 else
   echo "[warn] LANGFUSE_* keys missing — tracing falls back to local JSON"
+fi
+
+# Warn when app keys disagree with docker/langfuse seeded project keys
+LF_DOCKER_ENV="$ROOT/docker/langfuse/.env"
+if [[ -f "$LF_DOCKER_ENV" && -n "${LANGFUSE_PUBLIC_KEY:-}" ]]; then
+  init_pub=$(grep -E '^LANGFUSE_INIT_PROJECT_PUBLIC_KEY=' "$LF_DOCKER_ENV" 2>/dev/null | cut -d= -f2- | tr -d '"' | tr -d "'" || true)
+  init_sec=$(grep -E '^LANGFUSE_INIT_PROJECT_SECRET_KEY=' "$LF_DOCKER_ENV" 2>/dev/null | cut -d= -f2- | tr -d '"' | tr -d "'" || true)
+  if [[ -n "$init_pub" && "$init_pub" != "${LANGFUSE_PUBLIC_KEY}" ]]; then
+    echo "[warn] LANGFUSE_PUBLIC_KEY in .env does not match docker/langfuse/.env — traces may be empty"
+  elif [[ -n "$init_sec" && "$init_sec" != "${LANGFUSE_SECRET_KEY:-}" ]]; then
+    echo "[warn] LANGFUSE_SECRET_KEY in .env does not match docker/langfuse/.env — traces may be empty"
+  elif [[ -n "$init_pub" ]]; then
+    echo "[ok] Langfuse keys match docker/langfuse/.env"
+  fi
 fi
 
 if [[ "$START_LANGFUSE" -eq 1 ]]; then
@@ -143,7 +174,7 @@ fi
 
 # --- Chroma hint ---
 if [[ ! -d "$ROOT/.chroma" ]]; then
-  echo "[warn] .chroma missing — Impact retrieval may be weaker. Run: python scripts/index_chroma.py --index"
+  echo "[warn] .chroma missing — Impact retrieval may be weaker. Run: make index"
 else
   echo "[ok] .chroma present"
 fi

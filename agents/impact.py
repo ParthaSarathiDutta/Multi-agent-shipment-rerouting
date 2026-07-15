@@ -43,6 +43,11 @@ def _load_events(case_id: str) -> tuple[str, str, str, list[DisruptionEvent]]:
 
 def find_affected_shipments(state: CaseState) -> CaseState:
     with observe("impact_agent", metadata={"case_id": state.case_id}) as span:
+        scenario = load_canned_scenario()
+        if state.case_id != scenario.case_id:
+            raise ValueError(
+                f"Unknown case_id {state.case_id!r}; expected {scenario.case_id!r}"
+            )
         case_id, title, narrative, events = _load_events(state.case_id)
         state.case_id = case_id
         state.title = title

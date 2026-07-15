@@ -139,7 +139,7 @@ def shipment_card_lines(s: Shipment) -> str:
         f"Now on <strong>{carrier_name(s.current_carrier)}</strong> "
         f"({s.current_route})  \n"
         f"Delay exposure about <strong>{money(s.delay_cost_per_hour_usd)}/hour</strong> if stuck  \n"
-        f'<span class="muted">Internal id {s.shipment_id}</span>'
+        f'<span class="muted">Reference {s.shipment_id}</span>'
     )
 
 
@@ -150,7 +150,7 @@ def comparison_rows(options: list[RerouteOption], shipments: list[Shipment], top
         s = by_id.get(o.shipment_id)
         rows.append(
             {
-                "Suggested": "Yes" if o.option_id == top_id else "",
+                "Suggested": "★ Top pick" if o.option_id == top_id else "—",
                 "Load": (
                     f"{COMMODITY_PLAIN.get(s.commodity, '')} · {lane(s.origin, s.destination)}"
                     if s

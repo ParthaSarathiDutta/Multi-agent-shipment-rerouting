@@ -81,6 +81,7 @@ What to highlight (keep it simple):
 ## Presenter checklist
 
 - [ ] `./scripts/run_demo.sh` (or `make demo`) — Gemini key OK, fixtures reset  
+- [ ] Between back-to-back runs: `./scripts/run_demo.sh --check` or `make reset`  
 - [ ] Optional: `make langfuse` — traces ready  
 - [ ] UI at http://localhost:8501  
 - [ ] Talk this file; Langfuse detail in `docs/demo_langfuse.md`  

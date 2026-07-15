@@ -28,6 +28,9 @@ def execute(state: CaseState, approval: ApprovalDecision) -> CaseState:
     with observe("execution_agent", metadata={"case_id": state.case_id}) as span:
         if approval.case_id != state.case_id:
             raise ValueError("approval.case_id does not match case")
+        if approval.action == DecisionAction.APPROVE and not approval.selected_option_id:
+            raise ValueError("selected_option_id required for APPROVE")
+
         if approval.action == DecisionAction.REJECT:
             state.approval = approval
             receipt = ExecutionReceipt(

@@ -15,10 +15,9 @@ Multi-agent logistics disruption demo (synthetic data, Streamlit HITL, Gemini + 
 
 ```bash
 # One-time setup (if needed)
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env   # set GEMINI_API_KEY; Langfuse localhost keys — see docker/langfuse/README.md
-python scripts/index_chroma.py --index
+make setup
+# Edit .env — set GEMINI_API_KEY; Langfuse localhost keys — see docker/langfuse/README.md
+make index
 
 # Prep + next steps
 ./scripts/run_demo.sh
@@ -97,6 +96,16 @@ python scripts/eval_phase4.py  # quality scores for canned case
 | `Makefile` | `demo` / `ui` / `scores` / `langfuse` shortcuts |
 | `config.py` | Env-backed settings |
 | `demo.py` | Demo CLI entrypoint |
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `[fail] .venv not found` | `make setup` from repo root |
+| `[fail] GEMINI_API_KEY is not set` | `cp .env.example .env` and add your key |
+| `[warn] .chroma missing` | `make index` (needs Gemini key) |
+| Langfuse traces empty | Use http://localhost:3000; keys in `.env` must match `docker/langfuse/.env` (run_demo warns on mismatch) |
+| Repeat demo between audiences | `./scripts/run_demo.sh --check` (skip reset) or `make reset` to restore fixtures |
 
 ## HITL policy
 

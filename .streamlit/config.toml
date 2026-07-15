@@ -7,8 +7,8 @@ showSidebarNavigation = false
 
 [theme]
 base = "light"
-primaryColor = "#1f4f5c"
-backgroundColor = "#e8eef1"
+primaryColor = "#0f6b7a"
+backgroundColor = "#eaf4f1"
 secondaryBackgroundColor = "#ffffff"
-textColor = "#102028"
+textColor = "#0a3a44"
 font = "sans serif"
