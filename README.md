@@ -9,8 +9,39 @@ Multi-agent logistics disruption demo (synthetic data, Streamlit HITL, Gemini + 
 - **Phase 2:** Multi-agent backend complete (Gemini + Chroma + local Langfuse)
 - **Phase 3:** Coordinator Streamlit UI complete (HITL approve/reject + before/after)
 - **Phase 4:** Evaluation metrics complete (Impact F1, CSRQ, Faithfulness×Clarity, SWE, EEDQ, TTAR)
+- **Phase 5:** Demo hardening complete (one-command path, talk track, Langfuse walkthrough)
 
-## Setup
+## Live demo (preferred)
+
+```bash
+# One-time setup (if needed)
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # set GEMINI_API_KEY; Langfuse localhost keys — see docker/langfuse/README.md
+python scripts/index_chroma.py --index
+
+# Prep + next steps
+./scripts/run_demo.sh
+# or: make demo
+
+# Start coordinator UI
+./scripts/run_demo.sh --ui
+# or: make ui
+# → http://localhost:8501
+
+# Optional: local traces
+./scripts/run_demo.sh --langfuse
+# → http://localhost:3000  (docs/demo_langfuse.md)
+
+# Optional: quality scores
+./scripts/run_demo.sh --scores
+# or: make scores
+```
+
+**Talk track:** [docs/demo_talk_track.md](docs/demo_talk_track.md)  
+**Langfuse walkthrough:** [docs/demo_langfuse.md](docs/demo_langfuse.md)
+
+## Setup (detail)
 
 ```bash
 python3 -m venv .venv
@@ -25,8 +56,10 @@ python scripts/index_chroma.py --index
 ## Local Langfuse
 
 ```bash
-cd docker/langfuse && cp .env.example .env && docker compose up -d
+make langfuse
+# or: cd docker/langfuse && cp .env.example .env && docker compose up -d
 # UI http://localhost:3000 — demo@localhost.local / demopassword123
+# Live-demo clicks: docs/demo_langfuse.md
 ```
 
 ## Generate / refresh fixtures
@@ -39,11 +72,11 @@ python scripts/smoke_phase3.py
 python scripts/eval_phase4.py  # per-agent metrics + EEDQ + TTAR
 ```
 
-## Run
+## Run (individual entrypoints)
 
 ```bash
-python demo.py                 # recommend path for canned case
-streamlit run ui/app.py        # coordinator UI (Phase 3)
+python demo.py                 # recommend path for canned case (CLI)
+streamlit run ui/app.py        # coordinator UI
 python scripts/eval_phase4.py  # quality scores for canned case
 ```
 
@@ -58,10 +91,12 @@ python scripts/eval_phase4.py  # quality scores for canned case
 | `schemas/` | Shared Pydantic guardrails |
 | `ui/` | Streamlit coordinator UI (Phase 3) |
 | `evals/` | Metrics including EEDQ (Phase 4) |
-| `scripts/` | Data generation, smoke, Chroma index |
+| `scripts/` | Data generation, smoke, Chroma index, `run_demo.sh` |
+| `docs/` | Talk track + Langfuse walkthrough (Phase 5) |
 | `docker/langfuse/` | Local Langfuse (observability UI at http://localhost:3000) |
+| `Makefile` | `demo` / `ui` / `scores` / `langfuse` shortcuts |
 | `config.py` | Env-backed settings |
-| `demo.py` | Demo entrypoint |
+| `demo.py` | Demo CLI entrypoint |
 
 ## HITL policy
 

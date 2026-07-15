@@ -31,3 +31,7 @@ These must match `LANGFUSE_INIT_PROJECT_*` in `docker/langfuse/.env`. Project `.
 ```bash
 docker compose -f docker/langfuse/docker-compose.yml down
 ```
+
+## Live demo walkthrough
+
+For the Gulf / Houston presenter path (login → Tracing → agent spans → what to say), see **[docs/demo_langfuse.md](../../docs/demo_langfuse.md)**.

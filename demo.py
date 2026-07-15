@@ -17,7 +17,7 @@ from services.langfuse_client import langfuse_status
 
 def main() -> None:
     settings = get_settings()
-    print("Disruption Response Demo — Phase 2 backend")
+    print("Disruption Response Demo — canned case CLI")
     print(f"  data_dir     : {settings.data_path}")
     print(f"  chroma_path  : {settings.chroma_persist_path}")
     print(f"  llm_model    : {settings.gemini_llm_model}")
@@ -29,8 +29,10 @@ def main() -> None:
     result = run_case("CASE-GULF-HOU-001")
     print(result)
     print()
-    print("Full HITL smoke: python scripts/smoke_phase2.py")
-    print("UI placeholder: streamlit run ui/app.py")
+    print("Live demo:     ./scripts/run_demo.sh --ui")
+    print("Scores:        ./scripts/run_demo.sh --scores")
+    print("Talk track:    docs/demo_talk_track.md")
+    print("Langfuse:      docs/demo_langfuse.md")
 
 
 if __name__ == "__main__":

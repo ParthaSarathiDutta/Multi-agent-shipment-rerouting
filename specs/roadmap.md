@@ -107,10 +107,14 @@ EEDQ emphasizes *decision quality and safety*; TTAR emphasizes *demo responsiven
 
 ## Phase 5 — Demo hardening
 
-- [ ] One-command / one-click demo path (backend + UI)
-- [ ] Langfuse dashboard walkthrough ready
-- [ ] Eval script that prints per-agent metrics + EEDQ for the canned scenario
-- [ ] Talk track: mission → agents → UI approve → safe execute → scores
+- [x] One-command / one-click demo path (backend + UI)
+  - _(`./scripts/run_demo.sh` / `make demo|ui|scores|langfuse`)_
+- [x] Langfuse dashboard walkthrough ready
+  - _(`docs/demo_langfuse.md`)_
+- [x] Eval script that prints per-agent metrics + EEDQ for the canned scenario
+  - _(`scripts/eval_phase4.py` via `./scripts/run_demo.sh --scores` / `make scores`)_
+- [x] Talk track: mission → agents → UI approve → safe execute → scores
+  - _(`docs/demo_talk_track.md`)_
 
 ## Feature checklist (summary)
 
