@@ -29,8 +29,8 @@ Turn three independent disruption feeds into ranked, constraint-aware, plain-lan
 | SAP TM REST | Local `sap_shipments.json` read/write |
 | Approved-carrier relational DB | `constraints.json` |
 | EventBridge + Step Functions + ECS | One Python process, sequential orchestrator |
-| Ops web UI | Terminal CLI approve/reject |
-| Bedrock / cloud LLM | Optional LLM for plain-language package; templated text fallback |
+| Ops web UI | **Streamlit** coordinator UI (approve/reject HITL); CLI is dev-only fallback |
+| Bedrock / cloud LLM | Gemini 3.5 Flash-Lite for recommendations; templated text fallback if no API key |
 | 45k shipments | ~40 shipments, 1 canned disruption, 3–5 affected loads |
 
 ## Simplified architecture
@@ -61,7 +61,7 @@ flowchart TB
   end
 
   subgraph hitl [HITL]
-    CLI[CLI Approve Reject]
+    UI[Streamlit Coordinator UI]
     Audit[audit_log.json]
   end
 
@@ -79,8 +79,8 @@ flowchart TB
   Orch --> Options
   Options --> P44API
   Orch --> Rec
-  Rec --> CLI
-  CLI -->|approved| Exec
+  Rec --> UI
+  UI -->|approved| Exec
   Exec --> SapAPI
   Exec --> P44API
   Exec --> Audit
@@ -98,7 +98,7 @@ Keep the **story** of specialized agents, but implement **5 modules** instead of
    - score reroute cost vs delay cost
    - return top 3 ranked options per affected shipment
 4. **Recommendation Agent** — builds a plain-language package (template first; LLM polish if API key available).
-5. **Execution Agent** — only after CLI approval: update mock SAP shipment record + append project44 “notification” + audit log.
+5. **Execution Agent** — only after Streamlit UI approval: update mock SAP shipment record + append project44 “notification” + audit log.
 
 ## Synthetic data design
 
@@ -120,8 +120,10 @@ Multi-agentic_system_prep/
   data/                 # synthetic fixtures
   mocks/                # thin readers/writers over JSON
   agents/               # orchestrator + specialists
+  ui/                   # Streamlit coordinator UI
+  schemas/              # shared Pydantic models
+  evals/                # metrics
   demo.py               # one-command end-to-end runner
-  audit_log.json        # written at runtime
   README.md             # how to run + talk track
 ```
 
@@ -134,7 +136,7 @@ sequenceDiagram
   participant Impact as Impact Agent
   participant Options as Options Agent
   participant Rec as Recommendation Agent
-  participant Coord as Coordinator CLI
+  participant Coord as Streamlit UI
   participant Exec as Execution Agent
 
   Demo->>Orch: Load canned disruption
@@ -143,18 +145,18 @@ sequenceDiagram
   Orch->>Options: Rank feasible reroutes
   Options-->>Orch: Top 3 options each
   Orch->>Rec: Plain-language package
-  Rec-->>Coord: Print package
+  Rec-->>Coord: Show package
   Coord->>Orch: Approve option 1
   Orch->>Exec: Execute
   Exec-->>Demo: SAP updated + notify + audit
 ```
 
-## HITL (required, kept simple)
+## HITL (required, Streamlit-first)
 
-CLI prompts after the package prints:
+Coordinator UI actions:
 
-- `approve <option_id>` → Execution Agent runs
-- `reject` → case closed, no writes
+- **Approve** a selected option → Execution Agent runs
+- **Reject** → case closed, no writes
 - No silent auto-write path exists in code
 
 ## 2.5-hour build schedule

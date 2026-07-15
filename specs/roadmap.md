@@ -4,10 +4,10 @@ Features to implement for this project, ordered for a timed demo build. UI work 
 
 ## Phase 0 — Specs and scaffolding
 
-- [ ] Confirm mission, tech stack, and roadmap (`specs/`)
-- [ ] Scaffold repo: `data/`, `mocks/`, `agents/`, `ui/`, `evals/`, `demo` entrypoints
-- [ ] Wire env config for Gemini, Langfuse, ChromaDB paths
-- [ ] Add shared **Pydantic** schemas for events, shipments, options, recommendations, approvals
+- [x] Confirm mission, tech stack, and roadmap (`specs/`)
+- [x] Scaffold repo: `data/`, `mocks/`, `agents/`, `ui/`, `evals/`, `demo` entrypoints
+- [x] Wire env config for Gemini, Langfuse, ChromaDB paths
+- [x] Add shared **Pydantic** schemas for events, shipments, options, recommendations, approvals
 
 ## Phase 1 — Synthetic data and mocks
 

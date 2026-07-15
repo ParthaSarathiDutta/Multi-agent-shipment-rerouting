@@ -9,7 +9,7 @@ Stack required to execute this project (timed demo with synthetic data; no live 
 | Language | Python 3.11+ | Agents, mocks, evaluation, data generation |
 | Validation / guardrails | **Pydantic** | Structured I/O schemas, policy checks, reject malformed agent outputs |
 | Orchestration | Lightweight Python orchestrator (agent modules) | Sequential multi-agent pipeline with HITL gate |
-| UI | First-class web UI (Streamlit or equivalent Python UI) | Coordinator review, approve/reject, before/after shipment view — **UI is as important as the backend** |
+| UI | **Streamlit** (locked for Phase 0) | Coordinator review, approve/reject, before/after shipment view — **UI is as important as the backend** |
 
 ## Models (Gemini)
 
