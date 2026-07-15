@@ -4,6 +4,10 @@ Client-friendly progress notes for daily updates. Newest dates first.
 
 ## 2026-07-15
 
+- Packaged the full demo so a presenter can start the Gulf / Houston walkthrough with one clear command and open the coordinator review screen reliably.
+- Added a short client talk track: mission → prepared recommendation → approve or hold → safe update → quality scores.
+- Documented how to show the behind-the-scenes run log during a live meeting without putting that complexity on the coordinator.
+- Made quality scores easy to print as part of the same demo path (not only a separate build step).
 - Added quality scores for the Gulf / Houston demo so we can show how well the system performed — not just that it ran.
 - Scores cover finding the right affected shipments, ranking safe reroute options, writing a trustworthy recommendation, and applying changes only after approval.
 - A single overall quality score summarizes whether the package was safe, correct, and ready for a coordinator to act on.
