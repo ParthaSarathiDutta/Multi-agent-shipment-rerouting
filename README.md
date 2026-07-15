@@ -5,7 +5,8 @@ Multi-agent logistics disruption demo (synthetic data, Streamlit HITL, Gemini + 
 ## Phase status
 
 - **Phase 0:** Scaffold complete
-- **Phase 1:** Synthetic fixtures + mock clients complete (curated Gulf/Houston scenario)
+- **Phase 1:** Synthetic fixtures + mock clients complete
+- **Phase 2:** Multi-agent backend complete (Gemini + Chroma + local Langfuse)
 
 ## Setup
 
@@ -14,23 +15,31 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# Edit .env and set GEMINI_API_KEY (and Langfuse keys when ready)
+# Set GEMINI_API_KEY in .env
+# Langfuse (local): see docker/langfuse/README.md, then set LANGFUSE_* to localhost keys
+python scripts/index_chroma.py --index
+```
+
+## Local Langfuse
+
+```bash
+cd docker/langfuse && cp .env.example .env && docker compose up -d
+# UI http://localhost:3000 — demo@localhost.local / demopassword123
 ```
 
 ## Generate / refresh fixtures
 
 ```bash
-python scripts/generate_synthetic_data.py          # curated fixtures (default)
-python scripts/generate_synthetic_data.py --gemini # enrich narrative if API key set
-python scripts/smoke_phase1.py                     # validate mocks + ground truth
-python scripts/index_chroma.py --index             # optional Chroma (needs API key)
+python scripts/generate_synthetic_data.py
+python scripts/smoke_phase1.py
+python scripts/smoke_phase2.py
 ```
 
 ## Run
 
 ```bash
-python demo.py                 # config / status check
-streamlit run ui/app.py        # coordinator UI placeholder
+python demo.py                 # recommend path for canned case
+streamlit run ui/app.py        # coordinator UI placeholder (Phase 3)
 ```
 
 ## Layout
@@ -45,6 +54,7 @@ streamlit run ui/app.py        # coordinator UI placeholder
 | `ui/` | Streamlit coordinator UI (Phase 3) |
 | `evals/` | Metrics including EEDQ (Phase 4) |
 | `scripts/` | Data generation, smoke, Chroma index |
+| `docker/langfuse/` | Local Langfuse (observability UI at http://localhost:3000) |
 | `config.py` | Env-backed settings |
 | `demo.py` | Demo entrypoint |
 

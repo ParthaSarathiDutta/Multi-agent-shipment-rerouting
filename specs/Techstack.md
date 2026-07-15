@@ -15,7 +15,7 @@ Stack required to execute this project (timed demo with synthetic data; no live 
 
 | Role | Model | Used for |
 |---|---|---|
-| Primary LLM | **Gemini 3.5 Flash-Lite** | Agent reasoning, recommendation language, orchestration helpers |
+| Primary LLM | **Gemini 3.5 Flash-Lite** (runtime alias: `gemini-flash-latest` if the literal model id is unavailable) | Agent reasoning, recommendation language, orchestration helpers |
 | Judge / review model | **Gemini 3.1 Pro** | LLM-as-judge evaluations, recommendation quality review |
 | Synthetic data generator | **Gemini 3.1 Flash-Lite** | Generate weather / port / project44 / SAP / constraint fixtures |
 | Embeddings | **Gemini Embedding 2** | Embed documents/signals when retrieval is needed |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Demo entrypoint — Phase 0 scaffold only."""
+"""Demo entrypoint — runs Phase 2 recommend path for the canned case."""
 
 from __future__ import annotations
 
@@ -12,24 +12,25 @@ if str(ROOT) not in sys.path:
 
 from agents.orchestrator import run_case
 from config import get_settings
+from services.langfuse_client import langfuse_status
 
 
 def main() -> None:
     settings = get_settings()
-    print("Disruption Response Demo — Phase 0 scaffold")
+    print("Disruption Response Demo — Phase 2 backend")
     print(f"  data_dir     : {settings.data_path}")
     print(f"  chroma_path  : {settings.chroma_persist_path}")
     print(f"  llm_model    : {settings.gemini_llm_model}")
-    print(f"  judge_model  : {settings.gemini_judge_model}")
-    print(f"  data_model   : {settings.gemini_data_model}")
     print(f"  embed_model  : {settings.gemini_embedding_model}")
-    print(f"  langfuse_on  : {settings.langfuse_enabled}")
-    print(f"  gemini_key   : {'set' if settings.gemini_api_key else 'missing (ok for Phase 0)'}")
+    print(f"  gemini_key   : {'set' if settings.gemini_api_key else 'MISSING'}")
+    ok, err = langfuse_status()
+    print(f"  langfuse     : {'ok' if ok else f'fallback ({err})'}")
     print()
-    print(run_case("phase0-scaffold"))
+    result = run_case("CASE-GULF-HOU-001")
+    print(result)
     print()
-    print("Next: Phase 2 multi-agent backend. UI: streamlit run ui/app.py")
-    print("Phase 1 fixtures: python scripts/smoke_phase1.py")
+    print("Full HITL smoke: python scripts/smoke_phase2.py")
+    print("UI placeholder: streamlit run ui/app.py")
 
 
 if __name__ == "__main__":

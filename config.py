@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = Field(default="", description="Required for live Gemini calls")
 
-    gemini_llm_model: str = "gemini-3.5-flash-lite"
+    gemini_llm_model: str = "gemini-flash-latest"
     gemini_judge_model: str = "gemini-3.1-pro"
     gemini_data_model: str = "gemini-3.1-flash-lite"
     gemini_embedding_model: str = "gemini-embedding-2"
@@ -31,6 +31,23 @@ class Settings(BaseSettings):
 
     chroma_path: str = ".chroma"
     data_dir: str = "data"
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls,
+        init_settings,
+        env_settings,
+        dotenv_settings,
+        file_secret_settings,
+    ):
+        # Prefer project .env over inherited shell exports (e.g. stale LANGFUSE_* in ~/.zshrc).
+        return (
+            init_settings,
+            dotenv_settings,
+            env_settings,
+            file_secret_settings,
+        )
 
     @property
     def data_path(self) -> Path:

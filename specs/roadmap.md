@@ -25,12 +25,13 @@ Features to implement for this project, ordered for a timed demo build. UI work 
 
 ## Phase 2 — Multi-agent backend
 
-- [ ] **Orchestrator** — run the case pipeline; enforce no-write-before-approval
-- [ ] **Impact Agent** — map disruption signal → affected shipments (mock SAP + optional Chroma retrieval)
-- [ ] **Options Agent** — constraints + routing slots + cost ranking (top 3 options per shipment)
-- [ ] **Recommendation Agent** — plain-language package via **Gemini 3.5 Flash-Lite**, validated with Pydantic
-- [ ] **Execution Agent** — after approval only: mock SAP update + project44 notification + audit log
-- [ ] Instrument every agent span in **Langfuse**
+- [x] **Orchestrator** — run the case pipeline; enforce no-write-before-approval
+- [x] **Impact Agent** — map disruption signal → affected shipments (mock SAP + Chroma retrieval)
+- [x] **Options Agent** — constraints + routing slots + cost ranking (top 3 options per shipment)
+- [x] **Recommendation Agent** — plain-language package via Gemini (runtime model `gemini-flash-latest`) + Pydantic
+- [x] **Execution Agent** — after approval only: mock SAP update + project44 notification + audit log
+- [x] Instrument every agent span in **Langfuse**
+  - _(Local Langfuse via `docker/langfuse`; UI at http://localhost:3000.)_
 
 ## Phase 3 — Coordinator UI (parity with backend)
 
