@@ -4,6 +4,10 @@ Client-friendly progress notes for daily updates. Newest dates first.
 
 ## 2026-07-14
 
+- Delivered a coordinator review screen for the Gulf / Houston disruption: see what happened, which loads are at risk, and a plain-language recommendation.
+- Coordinators can compare reroute options, approve one change, or hold with no updates — and see a clear before/after confirmation when something is applied.
+- Clarified that one approval updates one shipment in this walkthrough, and listed any loads that remain at risk afterward.
+- Added a simple reset so the demo story can be replayed without leaving sample shipment records in a changed state.
 - Completed the core decision pipeline: the system can spot which shipments a disruption hits, propose safer reroutes, and explain the recommendation in plain language.
 - Human approval is required before any shipment record is updated or a carrier notification is recorded — reject leaves everything unchanged.
 - Demo walkthrough works end-to-end on the Gulf / Houston story, with all expected affected shipments identified.
