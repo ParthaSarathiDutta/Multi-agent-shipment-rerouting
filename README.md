@@ -8,6 +8,7 @@ Multi-agent logistics disruption demo (synthetic data, Streamlit HITL, Gemini + 
 - **Phase 1:** Synthetic fixtures + mock clients complete
 - **Phase 2:** Multi-agent backend complete (Gemini + Chroma + local Langfuse)
 - **Phase 3:** Coordinator Streamlit UI complete (HITL approve/reject + before/after)
+- **Phase 4:** Evaluation metrics complete (Impact F1, CSRQ, Faithfulness×Clarity, SWE, EEDQ, TTAR)
 
 ## Setup
 
@@ -35,6 +36,7 @@ python scripts/generate_synthetic_data.py
 python scripts/smoke_phase1.py
 python scripts/smoke_phase2.py
 python scripts/smoke_phase3.py
+python scripts/eval_phase4.py  # per-agent metrics + EEDQ + TTAR
 ```
 
 ## Run
@@ -42,6 +44,7 @@ python scripts/smoke_phase3.py
 ```bash
 python demo.py                 # recommend path for canned case
 streamlit run ui/app.py        # coordinator UI (Phase 3)
+python scripts/eval_phase4.py  # quality scores for canned case
 ```
 
 ## Layout

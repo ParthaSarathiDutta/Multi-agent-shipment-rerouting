@@ -45,45 +45,45 @@ Features to implement for this project, ordered for a timed demo build. UI work 
 
 ## Phase 4 — Evaluation metrics (per agent + system)
 
-Every agent ships with a metric. Ground truth comes from labeled synthetic data; LLM-as-judge uses **Gemini 3.1 Pro**.
+Every agent ships with a metric. Ground truth comes from labeled synthetic data; LLM-as-judge uses **Gemini 3.1 Pro** (runtime: `GEMINI_JUDGE_MODEL`, default `gemini-pro-latest`). Run: `python scripts/eval_phase4.py`.
 
 ### Impact Agent — **Shipment Impact F1**
 
-- Precision / recall / F1 of predicted affected shipment IDs vs labeled set
-- Secondary: **Critical-miss rate** (fraction of hazmat / temp / oversized loads missed) — target 0 on the demo scenario
+- [x] Precision / recall / F1 of predicted affected shipment IDs vs labeled set
+- [x] Secondary: **Critical-miss rate** (fraction of hazmat / temp / oversized loads missed) — target 0 on the demo scenario
 
 ### Options Agent — **Constraint-Safe Rank Quality (CSRQ)**
 
 Composite of:
 
-1. **Constraint Compliance Rate** — share of emitted options that violate approved-carrier rules (target **100% compliant / 0% violations**)
-2. **Slot Feasibility Rate** — share of options that exist in mock project44 capacity
-3. **Cost Ranking NDCG@3** — ranking quality vs oracle cost/delay labels
+1. [x] **Constraint Compliance Rate** — share of emitted options that violate approved-carrier rules (target **100% compliant / 0% violations**)
+2. [x] **Slot Feasibility Rate** — share of options that exist in mock project44 capacity
+3. [x] **Cost Ranking NDCG@3** — ranking quality vs oracle cost/delay labels
 
-CSRQ fails the run if any constraint violation appears, even if NDCG is high.
+CSRQ fails the run if any constraint violation appears, even if NDCG is high. _(Implemented in `evals/options_csrq.py`.)_
 
 ### Recommendation Agent — better than NDCG alone
 
 NDCG is useful for *ordering*, but this agent’s job is *communication*. Use:
 
-1. **Faithfulness Score (0–1)** — Gemini 3.1 Pro judge: every claim is grounded in Impact/Options outputs (no invented carriers, costs, or ETAs)
-2. **Coordinator Clarity Score (0–1)** — judge: readable by a non-technical ops coordinator without analyst help
-3. Optional ranking check: **NDCG@3** only when the package asserts an ordered top list
+1. [x] **Faithfulness Score (0–1)** — Gemini judge: every claim is grounded in Impact/Options outputs (no invented carriers, costs, or ETAs)
+2. [x] **Coordinator Clarity Score (0–1)** — judge: readable by a non-technical ops coordinator without analyst help
+3. [x] Ranking quality covered via Options NDCG@3 against labeled preferred ranks
 
 Primary demo metric for this agent: **Faithfulness × Clarity** (penalizes fluent but wrong text).
 
 ### Execution Agent — **Safe Write Exactness (SWE)**
 
-- **Unauthorized Write Rate** — writes without valid approval (target **0**)
-- **Field Exactness** — approved option fields correctly applied to mock SAP
-- **Notification Success** — matching project44 notify record created
-- SWE = exactness only on approved paths; any unauthorized write zeros the metric
+- [x] **Unauthorized Write Rate** — writes without valid approval (target **0**)
+- [x] **Field Exactness** — approved option fields correctly applied to mock SAP
+- [x] **Notification Success** — matching project44 notify record created
+- [x] SWE = exactness only on approved paths; any unauthorized write zeros the metric
 
 ### Orchestrator — **Pipeline Integrity Score**
 
-- Correct step order (Impact → Options → Recommendation → HITL → Execution)
-- Case completion rate without unhandled exceptions
-- Latency to recommendation (soft SLA for demo storytelling)
+- [x] Correct step order (Impact → Options → Recommendation → HITL → Execution)
+- [x] Case completion rate without unhandled exceptions
+- [x] Latency to recommendation (soft SLA for demo storytelling; TTAR reported)
 
 ### Entire system — **End-to-End Decision Quality (EEDQ)**
 
@@ -101,9 +101,9 @@ Where **PolicyHoldCredit = 1.0** if the coordinator rejects and the system write
 
 **Companion operational metric (report beside EEDQ):**
 
-- **Time-to-Actionable-Recommendation (TTAR)** — seconds from disruption trigger to UI-ready package
+- [x] **Time-to-Actionable-Recommendation (TTAR)** — seconds from disruption trigger to UI-ready package
 
-EEDQ emphasizes *decision quality and safety*; TTAR emphasizes *demo responsiveness*.
+EEDQ emphasizes *decision quality and safety*; TTAR emphasizes *demo responsiveness*. _(Weights in `evals/eedq.py`; harness in `evals/runner.py`.)_
 
 ## Phase 5 — Demo hardening
 

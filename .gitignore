@@ -1,23 +1,23 @@
-# Python
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-*.log
 
+!**/.env.example
+!.env.example
+# IDE / OS
+# Python
 # Runtime / local
+*.log
+*.py[cod]
+.DS_Store
 .chroma/
 .env
 .env.*
-!.env.example
-!**/.env.example
+.idea/
+.venv/
+.vscode/
+__pycache__/
+audit_log.json
+data/audit_log.json
+data/langfuse_local_spans.json
+data/phase4_eval_last.json
 docker/langfuse/.env
 langfuse-local/
-data/langfuse_local_spans.json
-data/audit_log.json
-audit_log.json
-
-# IDE / OS
-.idea/
-.vscode/
-.DS_Store
+venv/
